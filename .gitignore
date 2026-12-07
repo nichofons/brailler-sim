@@ -1,0 +1,8 @@
+/target
+**/*.rs.bk
+crates/wasm/pkg/
+web/node_modules/
+web/dist/
+web/src/pkg/
+*.zip
+.DS_Store

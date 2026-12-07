@@ -1,0 +1,9 @@
+# Replay script: <time_ms> <down|up> <key>
+# Keys: dot1..dot6, space, backspace, linefeed
+# "h" = dots 1 2 5
+0   down dot1
+3   down dot2
+5   down dot5
+80  up   dot1
+82  up   dot2
+84  up   dot5

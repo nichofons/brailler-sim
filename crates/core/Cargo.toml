@@ -1,0 +1,22 @@
+[package]
+name = "brailler-core"
+description = "Simulated brailler pipeline: Hall sensor signals to chords, braille cells and text."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+default = ["alloc"]
+# Translation builds strings; the sample loop never allocates.
+alloc = []
+std = ["alloc"]
+
+[dependencies]
+
+[dev-dependencies]
+proptest = "1"
+
+[[example]]
+name = "replay"
+required-features = ["std"]

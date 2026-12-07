@@ -1,0 +1,31 @@
+name: Release
+
+# Tag vX.Y.Z to attach brailler-demo-vX.Y.Z.zip (wasm pkg + demo module) to a
+# GitHub release. The personal site vendors this zip.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: jetli/wasm-pack-action@v0.4.0
+      - run: wasm-pack build crates/wasm --target web --release --out-dir ../../web/src/pkg
+      # TODO(milestone 5): compile web/src/demo.ts to dist/demo.js alongside pkg/.
+      - name: Package
+        run: |
+          mkdir -p out/pkg
+          cp web/src/pkg/*.js web/src/pkg/*.d.ts web/src/pkg/*.wasm out/pkg/
+          echo "${GITHUB_REF_NAME}" > out/VERSION
+          cd out && zip -r "../brailler-demo-${GITHUB_REF_NAME}.zip" .
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: brailler-demo-*.zip
